@@ -1,8 +1,10 @@
+@layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #f1f5f9;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -12,15 +14,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer clerk {
+  .cl-formFieldInput:focus,
+  .cl-formFieldInput:focus-visible {
+    border: 1px solid #67e8f9 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .cl-formFieldInputGroup:focus-within {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
 }
